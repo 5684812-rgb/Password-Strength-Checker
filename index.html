@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A local, educational password strength checker.">
+  <title>Password Shield | Sign in</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="landingScreen" class="landing-screen">
+    <header class="landing-nav">
+      <a class="brand" href="#" aria-label="Password Shield home"><span class="brand-mark">✓</span> Password Shield</a>
+      <div class="landing-nav-actions"><button id="landingLogin" class="nav-login" type="button">Log in</button><button id="landingRegister" class="primary-button nav-cta" type="button">Get started <span aria-hidden="true">→</span></button></div>
+    </header>
+    <main>
+      <section class="landing-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR EVERYDAY CYBERSECURITY COMPANION</p>
+          <h1>Make every password a <span>stronger</span> line of defense.</h1>
+          <p class="hero-description">Build better password habits with simple, practical tools. Check password characteristics, generate secure examples, and learn how to protect your digital life.</p>
+          <div class="hero-actions"><button id="heroGetStarted" class="primary-button hero-primary" type="button">Get started for free <span aria-hidden="true">→</span></button><button id="heroLogin" class="hero-secondary" type="button">I already have an account</button></div>
+          <div class="hero-proof"><span class="proof-icon">✓</span><span>Private by design</span><i></i><span>Simple to use</span><i></i><span>Runs in your browser</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of a protected digital account"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-glow"></div>
+          <div class="visual-card"><div class="visual-card-top"><span class="visual-lock">⌑</span><span class="secure-pill"><span></span> SECURITY CHECK</span></div><div class="visual-title">Your password health</div><div class="visual-score"><strong>Strong</strong><span>Great progress</span></div><div class="visual-meter"><span></span></div><div class="visual-check"><b>✓</b><span>Long and unique</span><small>GOOD</small></div><div class="visual-check"><b>✓</b><span>Hard to guess</span><small>GOOD</small></div><div class="visual-check"><b>✓</b><span>Better habits</span><small>GOOD</small></div></div>
+          <div class="floating-shield"><span>✓</span></div><div class="floating-spark spark-a">✦</div><div class="floating-spark spark-b">✧</div>
+        </div>
+      </section>
+      <section class="landing-features"><div class="landing-section-heading"><p class="eyebrow">TOOLS TO HELP YOU STAY SECURE</p><h2>Small steps. <span>Stronger security.</span></h2><p>Everything you need to understand and improve your password habits.</p></div>
+        <div class="feature-grid"><article class="feature-card"><div class="feature-icon feature-purple">⌑</div><h3>Password strength checker</h3><p>Explore password length, character variety, and common patterns with an easy-to-understand checklist.</p><span class="feature-number">01 / ANALYZE</span></article><article class="feature-card"><div class="feature-icon feature-pink">✳</div><h3>Secure password generator</h3><p>Create random sample passwords right in your browser and learn what makes them harder to guess.</p><span class="feature-number">02 / GENERATE</span></article><article class="feature-card"><div class="feature-icon feature-green">✓</div><h3>Practical security tips</h3><p>Get clear suggestions and learn habits like using unique passwords and enabling multi-factor authentication.</p><span class="feature-number">03 / LEARN</span></article></div>
+      </section>
+      <section class="landing-bottom"><div><p class="eyebrow">READY TO GET STARTED?</p><h2>Build safer habits, <span>one password at a time.</span></h2><p>Create your demo account and explore the tools.</p></div><button id="bottomGetStarted" class="primary-button bottom-cta" type="button">Create your account <span aria-hidden="true">→</span></button></section>
+    </main>
+    <footer class="landing-footer"><span class="footer-brand"><span class="brand-mark">✓</span> Password Shield</span><span>Cybersecurity awareness project · Educational use</span></footer>
+  </section>
+
+  <section id="authScreen" class="auth-screen" hidden>
+    <div class="auth-brand"><span class="brand-mark">✓</span> Password Shield</div>
+    <button id="backToLanding" class="back-home" type="button">← Back to home</button>
+    <div class="auth-card card">
+      <p class="eyebrow">CYBERSECURITY AWARENESS PROJECT</p>
+      <h1 id="authTitle">Welcome back</h1>
+      <p id="authDescription" class="muted">Sign in to continue to the password strength checker.</p>
+
+      <div class="auth-tabs" role="group" aria-label="Choose an account action">
+        <button id="showLogin" class="auth-tab active" type="button">Login</button>
+        <button id="showRegister" class="auth-tab" type="button">Register</button>
+      </div>
+
+      <form id="authForm">
+        <div id="nameField" class="form-field" hidden>
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" autocomplete="name" maxlength="60" placeholder="Your name">
+        </div>
+        <div class="form-field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com">
+        </div>
+        <div class="form-field">
+          <label for="accountPassword">Password</label>
+          <input id="accountPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters">
+        </div>
+        <div id="confirmField" class="form-field" hidden>
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again">
+        </div>
+        <button id="authSubmit" class="primary-button auth-submit" type="submit">Login</button>
+        <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="auth-footnote">Demo authentication: accounts are kept in this browser only. Do not use a real or reused password.</p>
+    </div>
+  </section>
+
+  <div id="appShell" hidden>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Password Shield home"><span class="brand-mark">✓</span> Password Shield</a>
+      <div class="top-actions">
+        <span class="top-note"><span class="status-dot"></span> Runs locally in your browser</span>
+        <span id="welcomeUser" class="welcome-user"></span>
+        <button id="logoutButton" class="logout-button" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <p class="eyebrow">CYBERSECURITY AWARENESS PROJECT</p>
+        <h1>Build stronger<br><span>password habits.</span></h1>
+        <p class="intro-copy">Check the characteristics of a sample password and learn practical ways to improve it.</p>
+      </section>
+
+      <section class="checker card" aria-labelledby="checker-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">PASSWORD ANALYSIS</p><h2 id="checker-title">Check your password</h2></div>
+          <span class="lock-icon" aria-hidden="true">⌑</span>
+        </div>
+        <label for="password">Enter a sample password</label>
+        <div class="password-wrap">
+          <input id="password" type="password" autocomplete="off" spellcheck="false" placeholder="Type a sample password" aria-describedby="privacy-note">
+          <button id="togglePassword" class="text-button" type="button" aria-label="Show password">Show</button>
+        </div>
+        <p id="privacy-note" class="privacy-note">Use a made-up password for this demo. Password analysis is performed locally and the sample is not saved.</p>
+        <div class="strength-header"><span>Strength estimate</span><strong id="strengthLabel" class="strength-label">Not checked</strong></div>
+        <div class="meter" role="meter" aria-label="Estimated password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="meterFill"></span></div>
+        <p id="summary" class="summary" aria-live="polite">Enter a sample password to see its characteristics.</p>
+        <div class="checks">
+          <h3>Security checklist</h3>
+          <ul>
+            <li id="lengthCheck"><span class="check-icon">○</span> At least 12 characters</li>
+            <li id="upperCheck"><span class="check-icon">○</span> Includes an uppercase letter</li>
+            <li id="lowerCheck"><span class="check-icon">○</span> Includes a lowercase letter</li>
+            <li id="numberCheck"><span class="check-icon">○</span> Includes a number</li>
+            <li id="symbolCheck"><span class="check-icon">○</span> Includes a symbol</li>
+            <li id="patternCheck"><span class="check-icon">○</span> Avoids obvious patterns</li>
+          </ul>
+        </div>
+        <div class="suggestion-box"><h3>Suggestions</h3><ul id="suggestions"><li>Use a longer, unique passphrase and avoid predictable details.</li></ul></div>
+      </section>
+
+      <section class="generator card">
+        <div><p class="eyebrow">EXTRA FEATURE</p><h2>Generate a sample password</h2><p class="muted">Create a random example using your browser's secure random-number generator.</p></div>
+        <div class="generator-controls">
+          <label for="length">Length <strong id="lengthValue">16</strong></label>
+          <input id="length" type="range" min="12" max="32" value="16">
+          <button id="generateButton" class="primary-button" type="button">Generate password</button>
+        </div>
+        <div class="generated-row"><output id="generatedPassword" aria-live="polite">Your generated example appears here</output><button id="copyButton" class="secondary-button" type="button" disabled>Copy</button></div>
+        <p id="copyStatus" class="privacy-note" aria-live="polite"></p>
+      </section>
+
+      <section class="learn card">
+        <p class="eyebrow">QUICK LEARNING</p><h2>Three habits that help</h2>
+        <div class="tips">
+          <article><span>01</span><h3>Make it long</h3><p>Prefer a long, memorable passphrase over a short, complicated-looking password.</p></article>
+          <article><span>02</span><h3>Keep it unique</h3><p>Use a different password for every account. A reputable password manager can help.</p></article>
+          <article><span>03</span><h3>Turn on MFA</h3><p>Enable multi-factor authentication wherever it is available.</p></article>
+        </div>
+      </section>
+      <p class="disclaimer">Educational demonstration only. This checklist is a simple estimate, not a professional password-auditing tool or a guarantee of account security.</p>
+    </main>
+    <footer>Password Shield <span>·</span> Cybersecurity Capstone Project</footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
